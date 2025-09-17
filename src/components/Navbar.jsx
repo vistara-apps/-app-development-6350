@@ -1,90 +1,155 @@
-import React from 'react';
+import React, { useState } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
 import { ConnectButton } from '@rainbow-me/rainbowkit';
-import { Video, Menu, X } from 'lucide-react';
+import { Menu, X, PlayCircle, User, LogOut } from 'lucide-react';
+import { useAuth } from '../contexts/AuthContext';
+import AuthModal from './AuthModal';
 
-export default function Navbar({ activeTab, setActiveTab }) {
-  const [mobileMenuOpen, setMobileMenuOpen] = React.useState(false);
+const Navbar = () => {
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [showAuthModal, setShowAuthModal] = useState(false);
+  const { user, logout } = useAuth();
+  const navigate = useNavigate();
 
-  const navItems = [
-    { id: 'dashboard', label: 'Dashboard' },
-    { id: 'videos', label: 'Videos' },
-    { id: 'courses', label: 'Courses' },
-    { id: 'analytics', label: 'Analytics' },
-    { id: 'billing', label: 'Billing' }
-  ];
+  const handleAuthClick = () => {
+    if (user) {
+      navigate('/dashboard');
+    } else {
+      setShowAuthModal(true);
+    }
+  };
+
+  const handleLogout = () => {
+    logout();
+    navigate('/');
+  };
 
   return (
-    <nav className="bg-surface border-b border-border sticky top-0 z-50">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex justify-between items-center h-16">
-          {/* Logo */}
-          <div className="flex items-center space-x-3">
-            <div className="bg-primary p-2 rounded-lg">
-              <Video className="w-6 h-6 text-white" />
+    <>
+      <nav className="bg-surface border-b border-border sticky top-0 z-50">
+        <div className="max-w-6xl mx-auto px-4">
+          <div className="flex justify-between items-center h-16">
+            {/* Logo */}
+            <Link to="/" className="flex items-center space-x-2">
+              <PlayCircle className="h-8 w-8 text-primary-600" />
+              <span className="text-xl font-bold text-text-primary">EduStream</span>
+            </Link>
+
+            {/* Desktop Navigation */}
+            <div className="hidden md:flex items-center space-x-8">
+              <Link to="/" className="text-text-secondary hover:text-text-primary transition-colors">
+                Home
+              </Link>
+              <Link to="/pricing" className="text-text-secondary hover:text-text-primary transition-colors">
+                Pricing
+              </Link>
+              
+              {user ? (
+                <div className="flex items-center space-x-4">
+                  <Link to="/dashboard" className="text-text-secondary hover:text-text-primary transition-colors">
+                    Dashboard
+                  </Link>
+                  <ConnectButton />
+                  <button
+                    onClick={handleLogout}
+                    className="flex items-center space-x-1 text-text-secondary hover:text-text-primary transition-colors"
+                  >
+                    <LogOut className="h-4 w-4" />
+                    <span>Logout</span>
+                  </button>
+                </div>
+              ) : (
+                <div className="flex items-center space-x-4">
+                  <ConnectButton />
+                  <button
+                    onClick={handleAuthClick}
+                    className="btn-primary"
+                  >
+                    Get Started
+                  </button>
+                </div>
+              )}
             </div>
-            <span className="text-xl font-bold text-text-primary">EduStream</span>
-          </div>
 
-          {/* Desktop Navigation */}
-          <div className="hidden md:flex items-center space-x-1">
-            {navItems.map((item) => (
-              <button
-                key={item.id}
-                onClick={() => setActiveTab(item.id)}
-                className={`px-3 py-2 rounded-md text-sm font-medium transition-all duration-200 ${
-                  activeTab === item.id
-                    ? 'bg-primary text-white'
-                    : 'text-text-secondary hover:text-text-primary hover:bg-gray-100'
-                }`}
-              >
-                {item.label}
-              </button>
-            ))}
-          </div>
-
-          {/* Desktop Wallet */}
-          <div className="hidden md:block">
-            <ConnectButton />
-          </div>
-
-          {/* Mobile menu button */}
-          <div className="md:hidden">
+            {/* Mobile menu button */}
             <button
-              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="text-text-secondary hover:text-text-primary"
+              className="md:hidden"
+              onClick={() => setIsMenuOpen(!isMenuOpen)}
             >
-              {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+              {isMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
             </button>
           </div>
-        </div>
 
-        {/* Mobile Navigation */}
-        {mobileMenuOpen && (
-          <div className="md:hidden border-t border-border">
-            <div className="px-2 pt-2 pb-3 space-y-1">
-              {navItems.map((item) => (
-                <button
-                  key={item.id}
-                  onClick={() => {
-                    setActiveTab(item.id);
-                    setMobileMenuOpen(false);
-                  }}
-                  className={`block w-full text-left px-3 py-2 rounded-md text-base font-medium transition-all duration-200 ${
-                    activeTab === item.id
-                      ? 'bg-primary text-white'
-                      : 'text-text-secondary hover:text-text-primary hover:bg-gray-100'
-                  }`}
+          {/* Mobile Navigation */}
+          {isMenuOpen && (
+            <div className="md:hidden py-4 border-t border-border">
+              <div className="flex flex-col space-y-4">
+                <Link 
+                  to="/" 
+                  className="text-text-secondary hover:text-text-primary transition-colors"
+                  onClick={() => setIsMenuOpen(false)}
                 >
-                  {item.label}
-                </button>
-              ))}
-              <div className="pt-4 border-t border-border">
-                <ConnectButton />
+                  Home
+                </Link>
+                <Link 
+                  to="/pricing" 
+                  className="text-text-secondary hover:text-text-primary transition-colors"
+                  onClick={() => setIsMenuOpen(false)}
+                >
+                  Pricing
+                </Link>
+                
+                {user ? (
+                  <>
+                    <Link 
+                      to="/dashboard" 
+                      className="text-text-secondary hover:text-text-primary transition-colors"
+                      onClick={() => setIsMenuOpen(false)}
+                    >
+                      Dashboard
+                    </Link>
+                    <div className="pt-2">
+                      <ConnectButton />
+                    </div>
+                    <button
+                      onClick={() => {
+                        handleLogout();
+                        setIsMenuOpen(false);
+                      }}
+                      className="flex items-center space-x-1 text-text-secondary hover:text-text-primary transition-colors"
+                    >
+                      <LogOut className="h-4 w-4" />
+                      <span>Logout</span>
+                    </button>
+                  </>
+                ) : (
+                  <>
+                    <div className="pt-2">
+                      <ConnectButton />
+                    </div>
+                    <button
+                      onClick={() => {
+                        handleAuthClick();
+                        setIsMenuOpen(false);
+                      }}
+                      className="btn-primary w-full"
+                    >
+                      Get Started
+                    </button>
+                  </>
+                )}
               </div>
             </div>
-          </div>
-        )}
-      </div>
-    </nav>
+          )}
+        </div>
+      </nav>
+
+      <AuthModal 
+        isOpen={showAuthModal} 
+        onClose={() => setShowAuthModal(false)} 
+      />
+    </>
   );
-}
+};
+
+export default Navbar;

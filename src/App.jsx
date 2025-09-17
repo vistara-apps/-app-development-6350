@@ -1,41 +1,36 @@
-import React, { useState } from 'react';
-import { AppProvider } from './context/AppContext';
+import React from 'react';
+import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import { AuthProvider } from './contexts/AuthContext';
+import { VideoProvider } from './contexts/VideoContext';
+import { SubscriptionProvider } from './contexts/SubscriptionContext';
 import Navbar from './components/Navbar';
-import Dashboard from './components/Dashboard';
-import VideoLibrary from './components/VideoLibrary';
-import CourseBuilder from './components/CourseBuilder';
-import Analytics from './components/Analytics';
-import Billing from './components/Billing';
+import HomePage from './pages/HomePage';
+import Dashboard from './pages/Dashboard';
+import CoursePage from './pages/CoursePage';
+import VideoPage from './pages/VideoPage';
+import PricingPage from './pages/PricingPage';
+import './App.css';
 
 function App() {
-  const [activeTab, setActiveTab] = useState('dashboard');
-
-  const renderActiveComponent = () => {
-    switch (activeTab) {
-      case 'dashboard':
-        return <Dashboard />;
-      case 'videos':
-        return <VideoLibrary />;
-      case 'courses':
-        return <CourseBuilder />;
-      case 'analytics':
-        return <Analytics />;
-      case 'billing':
-        return <Billing />;
-      default:
-        return <Dashboard />;
-    }
-  };
-
   return (
-    <AppProvider>
-      <div className="min-h-screen bg-bg">
-        <Navbar activeTab={activeTab} setActiveTab={setActiveTab} />
-        <main>
-          {renderActiveComponent()}
-        </main>
-      </div>
-    </AppProvider>
+    <AuthProvider>
+      <VideoProvider>
+        <SubscriptionProvider>
+          <Router>
+            <div className="min-h-screen bg-background">
+              <Navbar />
+              <Routes>
+                <Route path="/" element={<HomePage />} />
+                <Route path="/dashboard" element={<Dashboard />} />
+                <Route path="/course/:courseId" element={<CoursePage />} />
+                <Route path="/video/:videoId" element={<VideoPage />} />
+                <Route path="/pricing" element={<PricingPage />} />
+              </Routes>
+            </div>
+          </Router>
+        </SubscriptionProvider>
+      </VideoProvider>
+    </AuthProvider>
   );
 }
 

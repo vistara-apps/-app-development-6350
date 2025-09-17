@@ -7,15 +7,20 @@ export default {
   theme: {
     extend: {
       colors: {
-        bg: 'hsl(0 0% 98%)',
-        accent: 'hsl(217.9, 100%, 59.8%)',
-        border: 'hsl(220 13.3% 87.8%)',
-        primary: 'hsl(220 89.8% 46.1%)',
-        surface: 'hsl(0 0% 100%)',
-        text: {
-          primary: 'hsl(220 13.3% 13.7%)',
-          secondary: 'hsl(220 8.5% 47.1%)',
-        }
+        primary: {
+          50: '#eff6ff',
+          100: '#dbeafe',
+          500: '#3b82f6',
+          600: '#2563eb',
+          700: '#1d4ed8',
+          900: '#1e3a8a',
+        },
+        accent: '#4f46e5',
+        surface: '#ffffff',
+        background: '#fafafa',
+        border: '#e2e8f0',
+        'text-primary': '#1e293b',
+        'text-secondary': '#64748b',
       },
       borderRadius: {
         'sm': '4px',
@@ -23,19 +28,19 @@ export default {
         'lg': '12px',
         'xl': '16px',
       },
-      boxShadow: {
-        'sm': '0 1px 2px 0 hsla(0, 0%, 0%, 0.05)',
-        'md': '0 4px 6px -1px hsla(0, 0%, 0%, 0.1), 0 2px 4px -2px hsla(0, 0%, 0%, 0.1)',
-        'lg': '0 10px 15px -3px hsla(0, 0%, 0%, 0.1), 0 4px 6px -4px hsla(0, 0%, 0%, 0.1)',
-        'card': '0 12px 36px -8px hsla(0, 0%, 0%, 0.12)',
-      },
       spacing: {
         'xs': '4px',
         'sm': '8px',
         'md': '16px',
         'lg': '24px',
         'xl': '32px',
-      }
+      },
+      boxShadow: {
+        'sm': '0 1px 2px 0 rgba(0, 0, 0, 0.05)',
+        'md': '0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1)',
+        'lg': '0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1)',
+        'card': '0 12px 36px -8px rgba(0, 0, 0, 0.12)',
+      },
     },
   },
   plugins: [],
